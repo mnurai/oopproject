@@ -1,0 +1,21 @@
+.DS_Store
+
+# Java build output
+bin/
+out/
+build/
+target/
+*.class
+
+# Generated documentation
+docs/
+
+# IDE metadata
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Runtime data
+university_data.dat
