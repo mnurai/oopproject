@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import university.comparators.PaperCitationsComparator;
+
 public class ResearchProfile implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -27,6 +29,7 @@ public class ResearchProfile implements Serializable {
     }
 
     public boolean addProject(ResearchProject project) {
+        if (project == null || projects.contains(project)) return false;
         return projects.add(project);
     }
 

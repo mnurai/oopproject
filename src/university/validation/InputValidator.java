@@ -1,8 +1,7 @@
 package university.validation;
 
-import university.exceptions.InvalidInputException;
-
 import java.util.Scanner;
+import university.exceptions.InvalidInputException;
 
 public final class InputValidator {
     private InputValidator() {

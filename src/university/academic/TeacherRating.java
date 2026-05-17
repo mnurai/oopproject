@@ -31,6 +31,11 @@ public class TeacherRating implements Serializable {
         return student != null && teacher != null && score >= 1 && score <= 5;
     }
 
+    public Student getStudent() { return student; }
+    public Teacher getTeacher() { return teacher; }
+    public int getScore() { return score; }
+    public String getComment() { return comment; }
+
     @Override
     public String toString() {
         return "Rating " + score + "/5 from " +

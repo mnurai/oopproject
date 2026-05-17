@@ -35,7 +35,6 @@ public class Transcript implements Serializable {
         for (Enrollment e : records) {
             if (e.getMark() != null) {
                 double points = e.getMark().getTotal();
-                // Simple 4.0 conversion logic based on points out of 100
                 double gpaPoints = (points >= 50) ? (points / 25.0) : 0.0; 
                 totalPoints += gpaPoints * e.getCourse().getCredits();
                 credits += e.getCourse().getCredits();

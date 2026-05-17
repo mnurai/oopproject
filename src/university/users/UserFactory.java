@@ -20,16 +20,27 @@ public class UserFactory {
         switch (type.toLowerCase()) {
             case "student":
                 return new Student(id, name, password, email, DEFAULT_MAJOR, 1);
+            case "student_researcher":
+                return new ResearcherRole(new Student(id, name, password, email, DEFAULT_MAJOR, 4));
             case "teacher":
                 return new Teacher(id, name, password, email, "Lecturer",
                         DEFAULT_DEPARTMENT, TeacherTitle.LECTURER);
+            case "teacher_researcher":
+                return new ResearcherRole(new Teacher(id, name, password, email, "Lecturer",
+                        DEFAULT_DEPARTMENT, TeacherTitle.LECTURER));
             case "professor":
                 Teacher professor = new Teacher(id, name, password, email, "Professor",
                         DEFAULT_DEPARTMENT, TeacherTitle.PROFESSOR);
                 return new ResearcherRole(professor);
+            case "researcher":
+                return new ResearcherRole(new ResearchEmployee(id, name, password, email,
+                        DEFAULT_DEPARTMENT));
             case "manager":
                 return new Manager(id, name, password, email, "OR Manager",
                         DEFAULT_DEPARTMENT, ManagerType.OR_MANAGER);
+            case "dean":
+                return new Manager(id, name, password, email, "Dean",
+                        DEFAULT_DEPARTMENT, ManagerType.DEAN);
             case "admin":
                 return new Admin(id, name, password, email, DEFAULT_DEPARTMENT);
             default:

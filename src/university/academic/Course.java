@@ -1,5 +1,5 @@
 package university.academic;
-
+ 
 import university.users.Teacher;
 import university.users.Student;
 import java.io.Serializable;
@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Course implements Serializable {
+public class Course implements Serializable, Comparable<Course> {
     private static final long serialVersionUID = 1L;
 
     private String id;
@@ -59,8 +59,11 @@ public class Course implements Serializable {
     public void addInstructor(Teacher t) { 
         if (!instructors.contains(t)) instructors.add(t); 
     }
-    public void addPendingEnrollment(Enrollment e) { 
-        if (!pendingEnrollments.contains(e)) pendingEnrollments.add(e); 
+    public boolean addPendingEnrollment(Enrollment e) {
+        if (e == null || registeredStudents.contains(e.getStudent()) || pendingEnrollments.contains(e)) {
+            return false;
+        }
+        return pendingEnrollments.add(e);
     }
     public void registerStudent(Student s) { 
         if (!registeredStudents.contains(s)) registeredStudents.add(s); 
@@ -72,6 +75,25 @@ public class Course implements Serializable {
         if (!lessons.contains(lesson)) lessons.add(lesson);
     }
     public void clearPending() { pendingEnrollments.clear(); }
+
+    public boolean isAvailableFor(Student student) {
+        if (student == null || !isActive) return false;
+        if (major != null && !major.equals(student.getMajor())) return false;
+        return student.getYear() >= minYear;
+    }
+
+    public boolean hasStudent(Student student) {
+        return registeredStudents.contains(student);
+    }
+
+    public boolean hasPendingEnrollment(Student student) {
+        return pendingEnrollments.stream().anyMatch(enrollment -> enrollment.getStudent().equals(student));
+    }
+
+    @Override
+    public int compareTo(Course other) {
+        return courseCode.compareToIgnoreCase(other.courseCode);
+    }
 
     @Override
     public String toString() {

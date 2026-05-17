@@ -1,31 +1,21 @@
 package university.reports;
 
-import java.io.*;
-import java.util.*;
+import java.util.Collections;
+import java.util.List;
 
 import university.academic.Course;
-import university.academic.Enrollment;
 
 /**
  * 
  */
 public class MarksReport extends Report {
-    private static final long serialVersionUID = 1L;
-
     /**
      * Default constructor
      */
     public MarksReport() {
         super();
         this.title = "Marks Report";
-        this.enrollments = new ArrayList<>();
     }
-
-    /**
-     * 
-     */
-    private List<Enrollment> enrollments;
-
 
     /**
      * @param course 

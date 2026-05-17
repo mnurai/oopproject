@@ -4,10 +4,13 @@ import university.users.Employee;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public abstract class Request implements Serializable {
     private static final long serialVersionUID = 1L;
+    private static final DateTimeFormatter DISPLAY_DATE_FORMAT =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private String requestId;
     private LocalDateTime createdAt;
@@ -29,6 +32,26 @@ public abstract class Request implements Serializable {
     public RequestStatus getStatus() { return status; }
     public Employee getSender() { return sender; }
     public String getSignedBy() { return signedBy; }
+    public String getRequestId() { return requestId; }
+    public String getShortId() { return requestId.substring(0, 8); }
+    public String getCreatedAtText() { return createdAt.format(DISPLAY_DATE_FORMAT); }
+
+    public String getRequestType() {
+        return getClass().getSimpleName();
+    }
+
+    public String getSummary() {
+        return "No details";
+    }
+
+    public String toReadableString() {
+        return "[" + getShortId() + "] " + getRequestType() + "\n" +
+                "  From: " + (sender == null ? "unknown" : sender.getName()) + "\n" +
+                "  Status: " + status + "\n" +
+                "  Created: " + getCreatedAtText() + "\n" +
+                "  Signed by: " + (signedBy == null ? "-" : signedBy) + "\n" +
+                "  Details: " + getSummary();
+    }
 
     public boolean approve() {
         status = RequestStatus.APPROVED;
@@ -46,6 +69,6 @@ public abstract class Request implements Serializable {
 
     @Override
     public String toString() {
-        return requestId + " " + status + " created " + createdAt;
+        return toReadableString();
     }
 }

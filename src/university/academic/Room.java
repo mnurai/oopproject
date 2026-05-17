@@ -24,8 +24,20 @@ public class Room implements Serializable {
     }
 
     public String getRoomId() { return roomId; }
+    public String getBuilding() { return building; }
+    public String getNumber() { return number; }
     public int getCapacity() { return capacity; }
     public RoomType getRoomType() { return roomType; }
+
+    public void setBuilding(String building) { this.building = building; }
+    public void setNumber(String number) { this.number = number; }
+    public void setCapacity(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Room capacity must be positive.");
+        }
+        this.capacity = capacity;
+    }
+    public void setRoomType(RoomType roomType) { this.roomType = roomType; }
 
     public boolean isSuitableFor(LessonType lessonType) {
         if (lessonType == LessonType.LECTURE) {

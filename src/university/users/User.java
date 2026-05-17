@@ -14,7 +14,7 @@ public abstract class User implements Serializable {
     private String email;
     private String phone;
     private Status status;
-    private Language language;
+    //private Language language;
     private LocalDateTime createdAt;
 
     public User(String id, String username, String password, String email) {
@@ -23,7 +23,7 @@ public abstract class User implements Serializable {
         this.password = password;
         this.email = email;
         this.status = Status.ACTIVE;
-        this.language = Language.ENG;
+        //this.language = Language.ENG;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -33,14 +33,14 @@ public abstract class User implements Serializable {
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
     public Status getStatus() { return status; }
-    public Language getLanguage() { return language; }
+    //public Language getLanguage() { return language; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public String getName() { return username; } // Adapter for previous code
 
     public void setEmail(String email) { this.email = email; }
     public void setPhone(String phone) { this.phone = phone; }
     public void setStatus(Status status) { this.status = status; }
-    public void setLanguage(Language language) { this.language = language; }
+    //public void setLanguage(Language language) { this.language = language; }
     
     public boolean authenticate(String password) {
         return this.password.equals(password);

@@ -24,6 +24,7 @@ public class ScheduleGenerator implements Serializable {
         Room room = rooms.stream()
                 .filter(r -> r.isSuitableFor(lessonType))
                 .filter(r -> r.getCapacity() >= expectedStudents)
+                .filter(r -> countRoomLoad(r, day, start, end) == 0)
                 .min(Comparator
                         .comparingInt((Room r) -> countRoomLoad(r, day, start, end))
                         .thenComparingInt(Room::getCapacity))

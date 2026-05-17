@@ -2,6 +2,7 @@ package university.academic;
 
 import university.users.Student;
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Enrollment implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -37,6 +38,20 @@ public class Enrollment implements Serializable {
 
     public double getFinalGrade() {
         return mark != null ? mark.getTotal() : 0.0;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Enrollment)) return false;
+        Enrollment that = (Enrollment) o;
+        return Objects.equals(student, that.student)
+                && Objects.equals(course, that.course);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(student, course);
     }
 
     @Override

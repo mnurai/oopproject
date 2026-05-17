@@ -3,8 +3,9 @@ package university.research;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
-public class ResearchPaper implements Serializable {
+public class ResearchPaper implements Serializable, Comparable<ResearchPaper> {
     private static final long serialVersionUID = 1L;
 
     private String title;
@@ -32,6 +33,27 @@ public class ResearchPaper implements Serializable {
     public String getDoi() { return doi; }
     public int getCitations() { return citations; }
     public int getPages() { return pages; }
+
+    @Override
+    public int compareTo(ResearchPaper other) {
+        int byDate = publicationDate.compareTo(other.publicationDate);
+        if (byDate != 0) return byDate;
+        return title.compareToIgnoreCase(other.title);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ResearchPaper)) return false;
+        ResearchPaper that = (ResearchPaper) o;
+        return Objects.equals(doi, that.doi)
+                && Objects.equals(title, that.title);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(doi, title);
+    }
 
     @Override
     public String toString() {

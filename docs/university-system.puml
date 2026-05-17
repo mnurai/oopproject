@@ -1,0 +1,62 @@
+@startuml
+title Research-Oriented University System
+
+abstract class User
+abstract class Employee
+class Admin
+class Manager
+class Teacher
+class Student
+class Course
+class Enrollment
+class Mark
+class Lesson
+class Transcript
+interface Researcher
+class ResearcherRole
+class ResearchPaper
+class ResearchProject
+class ResearchProfile
+class DataManager
+class UserFactory
+class Report
+class MarksReport
+class Message
+class Request
+class Complaint
+class News
+
+User <|-- Employee
+Employee <|-- Admin
+Employee <|-- Manager
+Employee <|-- Teacher
+User <|-- Student
+
+Researcher <|.. ResearcherRole
+ResearcherRole o-- User : baseUser
+ResearcherRole o-- ResearchProfile
+ResearchProfile o-- ResearchPaper
+ResearchProfile o-- ResearchProject
+ResearchProject o-- Researcher
+ResearchProject o-- ResearchPaper
+
+Course o-- Teacher : instructors
+Course o-- Student : registeredStudents
+Course o-- Enrollment
+Course o-- Lesson
+Enrollment o-- Student
+Enrollment o-- Course
+Enrollment o-- Mark
+Student o-- Transcript
+Transcript o-- Enrollment
+
+Report <|-- MarksReport
+Request <|-- Complaint
+
+DataManager --> User
+DataManager --> Course
+DataManager --> Message
+DataManager --> Request
+DataManager --> News
+UserFactory --> User
+@enduml

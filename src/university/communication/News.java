@@ -4,10 +4,13 @@ import university.users.Manager;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public class News implements Serializable {
     private static final long serialVersionUID = 1L;
+    private static final DateTimeFormatter DISPLAY_DATE_FORMAT =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private String newsId;
     protected String title;
@@ -40,8 +43,34 @@ public class News implements Serializable {
         return true;
     }
 
+    public boolean editTitle(String title) {
+        if (title == null || title.trim().isEmpty()) return false;
+        this.title = title;
+        return true;
+    }
+
+    public boolean editContent(String content) {
+        return edit(content);
+    }
+
+    public boolean edit(String title, String content) {
+        if (title == null || title.trim().isEmpty()
+                || content == null || content.trim().isEmpty()) {
+            return false;
+        }
+        this.title = title;
+        this.content = content;
+        return true;
+    }
+
+    public String getNewsId() { return newsId; }
+    public String getShortId() { return newsId.substring(0, 8); }
+    public String getTitle() { return title; }
+    public String getContent() { return content; }
+
     @Override
     public String toString() {
-        return title + " - " + content + (published ? " (" + publishedAt + ")" : " (draft)");
+        return getShortId() + " | " + title + " - " + content
+                + (published ? " (" + publishedAt.format(DISPLAY_DATE_FORMAT) + ")" : " (draft)");
     }
 }

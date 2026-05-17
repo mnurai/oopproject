@@ -1,6 +1,8 @@
-package university.research;
+package university.comparators;
 
 import java.util.Comparator;
+
+import university.research.ResearchPaper;
 
 public class PaperDateComparator implements Comparator<ResearchPaper> {
     @Override

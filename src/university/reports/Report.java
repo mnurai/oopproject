@@ -1,16 +1,13 @@
 package university.reports;
 
-import java.io.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.UUID;
 
 /**
  * 
  */
-public class Report implements Serializable {
-    private static final long serialVersionUID = 1L;
-
+public class Report {
     /**
      * Default constructor
      */

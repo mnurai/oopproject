@@ -1,6 +1,7 @@
 package university.research;
 
 import university.academic.School;
+import university.exceptions.NonResearcherException;
 import university.users.Employee;
 import university.users.Student;
 import university.users.User;
@@ -58,7 +59,11 @@ public class ResearcherRole extends User implements Researcher {
     @Override
     public boolean joinProject(ResearchProject project) {
         try {
-            return project.addParticipant((Researcher) this);
+            boolean joined = project.addParticipant((Researcher) this);
+            if (joined) {
+                researchProfile.addProject(project);
+            }
+            return joined;
         } catch (NonResearcherException e) {
             return false;
         }

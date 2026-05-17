@@ -2,12 +2,13 @@ package university.core;
 
 import university.academic.Course;
 import university.academic.Enrollment;
+import university.comparators.PaperCitationsComparator;
 import university.data.DataManager;
+import university.exceptions.NonResearcherException;
 import university.reports.MarksReport;
-import university.research.NonResearcherException;
-import university.research.PaperCitationsComparator;
 import university.research.ResearchProject;
 import university.research.Researcher;
+import university.research.ResearcherRole;
 import university.users.Manager;
 import university.users.Student;
 import university.users.User;
@@ -22,7 +23,9 @@ public class Demo {
         User professorUser = data.getUserById("p1");
         Course oop = data.getCourseByCode("CSCI2106");
 
-        Student student = (Student) studentUser;
+        Student student = studentUser instanceof ResearcherRole
+                ? (Student) ((ResearcherRole) studentUser).getBaseUser()
+                : (Student) studentUser;
         Manager manager = (Manager) managerUser;
         Researcher professor = (Researcher) professorUser;
 
@@ -56,8 +59,11 @@ public class Demo {
 
         ResearchProject project = new ResearchProject("OOP University System", "Console demo project");
         professor.joinProject(project);
+        ((Researcher) studentUser).joinProject(project);
+        System.out.println("\nStudent researcher papers:");
+        ((Researcher) studentUser).printPapers(new PaperCitationsComparator().reversed());
         try {
-            project.addParticipant(student);
+            project.addParticipant(managerUser);
         } catch (NonResearcherException e) {
             System.out.println("\nCustom exception works: " + e.getMessage());
         }
@@ -66,7 +72,5 @@ public class Demo {
         Researcher top = data.getTopCitedResearcherOfYear(2026);
         System.out.println("Top cited researcher of 2026: " +
                 (top == null ? "not found" : top.getResearcherName()));
-
-        data.save();
     }
 }

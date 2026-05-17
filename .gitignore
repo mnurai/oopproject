@@ -8,11 +8,10 @@ target/
 *.class
 
 # Generated documentation
-docs/
+docs/*
+!docs/university-system.puml
 
 # IDE metadata
-.classpath
-.project
 .settings/
 .idea/
 *.iml

@@ -1,12 +1,11 @@
 package university.core;
 
-import university.data.DataManager;
+import java.util.Scanner;
 import university.auth.AuthService;
+import university.data.DataManager;
 import university.exceptions.InvalidInputException;
 import university.users.User;
 import university.validation.InputValidator;
-
-import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -28,8 +27,7 @@ public class Main {
             }
 
             if (choice.equals("2")) {
-                data.save();
-                System.out.println("Data saved. Exiting...");
+                System.out.println("Exiting. Runtime data is kept only while the program is running.");
                 break;
             }
 

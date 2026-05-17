@@ -1,4 +1,4 @@
-package university.research;
+package university.exceptions;
 
 public class NonResearcherException extends Exception {
     public NonResearcherException(String message) {
